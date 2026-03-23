@@ -105,11 +105,36 @@ nvidia-smi
 ### Stress Test
 
 A PyTorch-based GPU stress test is included. It allocates ~85% of VRAM and runs
-sustained FP16 matrix multiplications. Requires `torch` with CUDA support.
+sustained FP16 matrix multiplications.
+
+#### Requirements
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+```
+
+> See [PyTorch Get Started](https://pytorch.org/get-started/locally/) to pick
+> the right CUDA version for your setup.
+
+#### Running
 
 ```bash
 gpu-stress-test        # 30 seconds (default)
 gpu-stress-test 60     # 60 seconds
+```
+
+Expected output on an RTX 3090:
+
+```
+GPU: NVIDIA GeForce RTX 3090
+VRAM total: 25.6 GB
+
+--- Allocating ~21GB VRAM ---
+VRAM allocated: 21.5 GB
+
+--- Running compute stress (16384x16384 matmuls, 30s) ---
+Done: 257 matmuls in 30.1s (8.5 iter/s)
+Peak VRAM used: 23.6 GB
 ```
 
 ### Switching Modes

@@ -1,0 +1,16 @@
+[Unit]
+Description=Initialize eGPU (NVIDIA over USB4/Thunderbolt)
+After=bolt.service graphical.target display-manager.service
+Wants=bolt.service
+RequiresMountsFor=/usr/local/bin
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/local/bin/egpu-init-auto
+TimeoutStartSec=180
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=graphical.target

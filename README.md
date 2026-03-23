@@ -60,8 +60,8 @@ This installer applies a combination of fixes:
 ## Installation
 
 ```bash
-tar xzf egpu-installer.tar.gz
-cd egpu-installer
+git clone https://github.com/hvico/Razer-Core-v2-Linux-Fix.git
+cd Razer-Core-v2-Linux-Fix
 sudo ./install.sh
 ```
 

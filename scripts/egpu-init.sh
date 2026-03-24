@@ -19,6 +19,8 @@ find_gpu() {
 
 # Ensure nvidia modules are not loaded
 modprobe -r nvidia_uvm nvidia_drm nvidia_modeset nvidia 2>/dev/null || true
+# NOTE: nvidia_drm and nvidia_modeset are hard-blocked in modprobe.d
+# Only nvidia + nvidia_uvm are loaded (compute-only, no display)
 
 # Temporarily allow nvidia to load (blocked by install hook to prevent udev autoload)
 PREVENT_FILE="/etc/modprobe.d/nvidia-prevent-autoload.conf"
